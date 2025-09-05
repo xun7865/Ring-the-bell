@@ -12,20 +12,41 @@
         <h1 class="text-center mb-4">我的待辦事項</h1>
         <div class="card">
             <div class="card-body">
-                <form id="todo-form" class="d-flex gap-2">
-                    <input type="text" id="todo-input" class="form-control" placeholder="新增一個新任務..." required>
-                    <select id="priority-select" class="form-select" style="width: 150px;">
-                        <option value="high">高優先級</option>
-                        <option value="medium" selected>中優先級</option>
-                        <option value="low">低優先級</option>
-                    </select>
-                    <button type="submit" class="btn btn-primary">新增</button>
+                <form id="todo-form" class="row g-3">
+                    <div class="col-md-6">
+                        <label for="todo-input" class="form-label">任務內容</label>
+                        <input type="text" id="todo-input" class="form-control" placeholder="新增一個新任務..." required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="date-input" class="form-label">截止日期</label>
+                        <input type="date" id="date-input" class="form-control" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="priority-select" class="form-label">優先順序</label>
+                        <select id="priority-select" class="form-select">
+                            <option value="high">高優先級</option>
+                            <option value="medium" selected>中優先級</option>
+                            <option value="low">低優先級</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">新增</button>
+                    </div>
                 </form>
             </div>
         </div>
-        <ul id="todo-list" class="list-group mt-4">
-            <!-- 任務將會顯示在這裡 -->
-        </ul>
+
+        <div id="task-container" class="mt-4">
+            <h3 class="mt-4">未完成</h3>
+            <ul id="incomplete-tasks" class="list-group">
+                <!-- 未完成的任務將會顯示在這裡 -->
+            </ul>
+
+            <h3 class="mt-5">已完成</h3>
+            <ul id="completed-tasks" class="list-group">
+                <!-- 已完成的任務將會顯示在這裡 -->
+            </ul>
+        </div>
     </div>
 
     <script src="script.js"></script>
